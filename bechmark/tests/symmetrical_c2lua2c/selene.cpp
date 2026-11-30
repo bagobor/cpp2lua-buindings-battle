@@ -1,38 +1,25 @@
 #include "benchmark_core.h"
+
 #include <selene.h>
+
+#include <optional>
 
 namespace selene_benchmark {
 
-	struct benchmark : public  benchmark_core::base_bechmark {
+	struct benchmark : benchmark_core::base_benchmark {
 		sel::State sel_state;
+		std::optional<sel::function<int(int)>> cached_fn; // not default-constructible
+
 		benchmark() : sel_state(lua_state) {
-
 			sel_state["simple_math"] = &benchmark_core::simple_math;
+			cached_fn.emplace(sel_state["simple_math"]);
 
-			reg(nonius::benchmark("selene", [this] {
-				auto &sel_state = this->sel_state;
-				int result = 0;
-				static size_t iteration_index = 1;
-				for (size_t i = 0, end = NUM_ITERATIONS*iteration_index; i < end; ++i) {
-					result += (int)sel_state["simple_math"](42);
-				}
-				++iteration_index;
-				return result;
-			}));
-
-			reg(nonius::benchmark("selene_cached", [this] {
-				auto &sel_state = this->sel_state;
-				int result = 0;
-				static size_t iteration_index = 1;
-				auto func = sel_state["simple_math"];
-				for (size_t i = 0, end = NUM_ITERATIONS*iteration_index; i < end; ++i) {
-					result += (int)func(42);
-				}
-				++iteration_index;
-				return result;
-			}));
-
+			reg("selene", "lookup", [this] {
+				return (int)sel_state["simple_math"](benchmark_core::ARG);
+			});
+			reg("selene", "cached", [this] {
+				return (*cached_fn)(benchmark_core::ARG);
+			});
 		}
-
 	} _benchmark;
 }

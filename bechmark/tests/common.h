@@ -1,48 +1,29 @@
 #pragma once
 
-#include <nonius/nonius_single.h++>
+// Shared pieces of the benchmark: the Lua C API, the Google Benchmark API and
+// a small registry that each binding's translation unit adds its cases to.
 
-#include <list>
-#include <forward_list>
+#include <lua.hpp>
+#include <benchmark/benchmark.h>
 
-#define LUA_COMPAT_APIINTCASTS
+#include <functional>
+#include <string>
+#include <vector>
 
-extern "C"
-{
-#include "lua.h"
-#include "lauxlib.h"
-#include "lualib.h"
+namespace bench {
+
+struct entry {
+	std::string name;                         // "<binding>/<variant>"
+	std::function<void(benchmark::State&)> fn;
+};
+
+inline std::vector<entry>& entries() {
+	static std::vector<entry> list;
+	return list;
 }
 
-#include <map>
+inline void add(std::string name, std::function<void(benchmark::State&)> fn) {
+	entries().push_back({std::move(name), std::move(fn)});
+}
 
-
-struct bench_case {
-	typedef std::list<nonius::benchmark> benchmarks_t;
-	benchmarks_t m_benchmarks;
-
-	inline benchmarks_t& benchmarks() { return m_benchmarks; }
-
-	inline bench_case& add_benchmark(nonius::benchmark&& benchmark) {
-		m_benchmarks.push_back(std::move(benchmark));
-		return *this;
-	}
-};
-
-class registry {
-	typedef std::map<std::string, bench_case> cases_t;
-	cases_t m_cases;
-	static registry& Get() { // hate this but let's be fast and dirty for clarity
-		static registry instance;
-		return instance;
-	}
-public:
-	static bench_case& get_case(const std::string& name) {
-		return Get().m_cases[name];
-	};
-
-	static cases_t& get_cases() {
-		return Get().m_cases;
-	};
-};
-
+} // namespace bench

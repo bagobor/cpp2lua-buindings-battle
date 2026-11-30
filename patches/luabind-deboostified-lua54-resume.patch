@@ -1,0 +1,17 @@
+Lua 5.4 added an `nresults` out-parameter to lua_resume. This is only used by
+luabind's coroutine support (resume_function), not by anything the benchmark
+calls; without it the library does not compile against Lua 5.4.
+--- a/src/pcall.cpp
++++ b/src/pcall.cpp
+@@ -48,7 +48,10 @@
+ 
+ 		int resume_impl(lua_State *L, int nargs, int)
+ 		{
+-#if LUA_VERSION_NUM >= 502
++#if LUA_VERSION_NUM >= 504
++			int nresults = 0;
++			int res = lua_resume(L, NULL, nargs, &nresults);
++#elif LUA_VERSION_NUM >= 502
+ 			int res = lua_resume(L, NULL, nargs);
+ #else
+ 			int res = lua_resume(L, nargs);
