@@ -1,0 +1,15 @@
+misc/exception.hpp supplies std::nested_exception and friends for MSVC
+versions that lacked them, but it is included for every MSVC. Visual Studio
+2015 (_MSC_VER 1900) and later have them, so the definitions clash
+(error C2011: 'std::nested_exception': 'class' type redefinition).
+--- a/include/LuaContext.hpp
++++ b/include/LuaContext.hpp
+@@ -55,7 +55,7 @@
+ #include <boost/type_traits.hpp>
+ #include <lua.hpp>
+ 
+-#ifdef _MSC_VER
++#if defined(_MSC_VER) && _MSC_VER < 1900
+ #   include "misc/exception.hpp"
+ #endif
+ 

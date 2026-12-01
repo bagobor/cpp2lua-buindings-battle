@@ -61,9 +61,17 @@ fetch_sources(luaintf     https://github.com/SteveKChiu/lua-intf.git            
 fetch_sources(selene      https://github.com/jeremyong/Selene.git                    5cde61c6c021)
 fetch_sources(luabind     https://github.com/Wohlhabend-Networks/luabind-deboostified.git bd79e393a95e
   luabind-deboostified-lua54-resume.patch)
-fetch_sources(luawrapper  https://github.com/tomaka/luawrapper.git                   73a345f5079e)
+fetch_sources(luawrapper  https://github.com/tomaka/luawrapper.git                   73a345f5079e
+  luawrapper-msvc-nested-exception.patch)
 
+# luawrapper needs Boost headers only. Prefer Boost's CMake config, else look
+# for the headers directly (BOOST_ROOT may point at an unpacked release).
 find_package(Boost 1.70 CONFIG QUIET)
+if(Boost_FOUND)
+  set(BOOST_HEADERS ${Boost_INCLUDE_DIRS})
+else()
+  find_path(BOOST_HEADERS boost/variant.hpp HINTS $ENV{BOOST_ROOT} ${BOOST_ROOT})
+endif()
 
 set(BENCH_DIR ${CMAKE_SOURCE_DIR}/bechmark)
 set(CASE_DIR ${BENCH_DIR}/tests/symmetrical_c2lua2c)
@@ -91,6 +99,10 @@ function(add_binding name source)
     target_include_directories(bench_${name} PRIVATE ${B_INCLUDES})
     target_compile_definitions(bench_${name} PRIVATE ${B_DEFINES})
     target_link_libraries(bench_${name} PRIVATE bench_harness ${B_LIBS})
+    if(MSVC)
+      # Heavy template libraries exceed the default COFF section limit.
+      target_compile_options(bench_${name} PRIVATE /bigobj /utf-8 /Zc:__cplusplus)
+    endif()
     set_target_properties(bench_${name} PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
   else()
     message(STATUS "${name}: skipped (${opt}=OFF)")
@@ -114,9 +126,9 @@ file(GLOB LUABIND_SOURCES ${luabind_SOURCE_DIR}/src/*.cpp)
 add_binding(luabind luabind_deboostified.cpp
   INCLUDES ${luabind_SOURCE_DIR}
   SOURCES ${LUABIND_SOURCES})
-if(Boost_FOUND)
+if(BOOST_HEADERS)
   add_binding(luawrapper luawrapper.cpp
-    INCLUDES ${luawrapper_SOURCE_DIR}/include ${Boost_INCLUDE_DIRS})
+    INCLUDES ${luawrapper_SOURCE_DIR}/include ${BOOST_HEADERS})
 else()
   message(STATUS "luawrapper: skipped (needs Boost headers)")
 endif()
