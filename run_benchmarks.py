@@ -40,7 +40,8 @@ def build(ver):
     bdir = ROOT / ".build" / f"lua-{ver}"
     subprocess.run(["cmake", "-S", str(ROOT), "-B", str(bdir), "-G", "Ninja",
                     "-DCMAKE_BUILD_TYPE=Release", f"-DLUA_VERSION={ver}"], check=True)
-    subprocess.run(["cmake", "--build", str(bdir)], check=True)
+    # -k 0: report every failing file, not just the first one.
+    subprocess.run(["cmake", "--build", str(bdir), "--", "-k", "0"], check=True)
 
 
 def run(ver, repetitions, min_time):

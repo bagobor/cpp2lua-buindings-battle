@@ -61,7 +61,8 @@ fetch_sources(luaintf     https://github.com/SteveKChiu/lua-intf.git            
 fetch_sources(selene      https://github.com/jeremyong/Selene.git                    5cde61c6c021)
 fetch_sources(luabind     https://github.com/Wohlhabend-Networks/luabind-deboostified.git bd79e393a95e
   luabind-deboostified-lua54-resume.patch)
-fetch_sources(luawrapper  https://github.com/tomaka/luawrapper.git                   73a345f5079e)
+fetch_sources(luawrapper  https://github.com/tomaka/luawrapper.git                   73a345f5079e
+  luawrapper-msvc-nested-exception.patch)
 
 # luawrapper needs Boost headers only. Prefer Boost's CMake config, else look
 # for the headers directly (BOOST_ROOT may point at an unpacked release).

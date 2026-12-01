@@ -1,5 +1,9 @@
 #include "benchmark_core.h"
 
+// lua-intf uses std::intmax_t without including <cstdint>; libc++ happens to
+// pull it in, libstdc++ (GCC) does not.
+#include <cstdint>
+
 #define LUAINTF_HEADERS_ONLY 1
 #include <LuaIntf/LuaIntf.h>
 
