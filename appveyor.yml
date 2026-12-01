@@ -1,0 +1,33 @@
+# Builds every binding against Lua 5.4.9 and 5.5.1 and runs each benchmark
+# briefly, failing if any call returns a wrong result. Timings from CI
+# machines are not meaningful; results/ is produced locally.
+version: '{build}'
+
+image:
+  - Visual Studio 2022
+  - Ubuntu2204
+
+for:
+  - matrix:
+      only:
+        - image: Visual Studio 2022
+    install:
+      # Newest Boost preinstalled on the image (headers only, for luawrapper).
+      - cmd: for /d %%i in (C:\Libraries\boost_1_*) do set BOOST_ROOT=%%i
+      - cmd: echo BOOST_ROOT=%BOOST_ROOT%
+    build_script:
+      # MSVC + Ninja from the VS developer environment, in one cmd session.
+      - cmd: call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat" && C:\Python312-x64\python.exe run_benchmarks.py --build --smoke
+
+  - matrix:
+      only:
+        - image: Ubuntu2204
+    install:
+      - sh: sudo apt-get update -qq && sudo apt-get install -y -qq libboost-dev
+      # CMake >= 3.24 and Ninja from PyPI (the distro CMake is 3.22).
+      - sh: python3 -m pip install --user --quiet cmake ninja
+      - sh: $HOME/.local/bin/cmake --version && g++ --version | head -1
+    build_script:
+      - sh: export PATH="$HOME/.local/bin:$PATH" && python3 run_benchmarks.py --build --smoke
+
+test: off

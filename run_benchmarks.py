@@ -3,6 +3,7 @@
 
     python3 run_benchmarks.py --build            # configure + build + run
     python3 run_benchmarks.py                    # run already-built binaries
+    python3 run_benchmarks.py --build --smoke    # CI: quick run, check results only
 
 For each Lua version it writes, under results/:
     lua-<ver>.json   merged Google Benchmark output (all repetitions + aggregates)
@@ -44,7 +45,8 @@ def build(ver):
 
 def run(ver, repetitions, min_time):
     bdir = ROOT / ".build" / f"lua-{ver}" / "bin"
-    exes = sorted(p for p in bdir.glob("bench_*") if p.is_file())
+    suffix = ".exe" if sys.platform == "win32" else ""
+    exes = sorted(p for p in bdir.glob("bench_*") if p.is_file() and p.suffix == suffix)
     if not exes:
         sys.exit(f"no benchmarks in {bdir}; run with --build")
     merged = None
@@ -147,7 +149,26 @@ def main():
     ap.add_argument("--lua", nargs="*", default=LUA_VERSIONS)
     ap.add_argument("--repetitions", type=int, default=10)
     ap.add_argument("--min-time", type=float, default=0.2)
+    ap.add_argument("--smoke", action="store_true",
+                    help="one short repetition per benchmark; fail if any benchmark "
+                         "reported an error; do not touch results/")
     args = ap.parse_args()
+
+    if args.smoke:
+        failed = []
+        for ver in args.lua:
+            if args.build:
+                build(ver)
+            data = run(ver, 1, 0.01)
+            for b in data["benchmarks"]:
+                status = "FAIL " + b.get("error_message", "") if b.get("error_occurred") else "ok"
+                print(f"  lua {ver}  {b['name']:<36} {b['cpu_time']:8.1f} ns  {status}")
+                if b.get("error_occurred"):
+                    failed.append(f"lua {ver} {b['name']}")
+        if failed:
+            sys.exit("benchmarks reported errors:\n  " + "\n  ".join(failed))
+        print("smoke run passed")
+        return
 
     RESULTS.mkdir(exist_ok=True)
     sections = []
