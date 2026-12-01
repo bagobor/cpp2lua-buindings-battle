@@ -12,7 +12,12 @@
   <style type="text/css">
 #all-together {
   min-width: 310px;
-  height: 400px;
+  height: 520px;
+  margin: 0 auto;
+}
+#all-together-551 {
+  min-width: 310px;
+  height: 520px;
   margin: 0 auto;
 }
   </style>
@@ -454,10 +459,10 @@ $(function () {
                 zoomType: 'y'
             },
             title: {
-                text: 'cfunction_from_lua x 100000 x iteration'
+                text: 'cfunction_from_lua x 100000 x iteration, Lua 5.4.9'
             },
             subtitle: {
-                 text: 'generated with <em>misused</em>  <a href = "http://flamingdangerzone.com/nonius"> nonius </a>'
+                 text: 'generated with <a href = "https://github.com/google/benchmark">Google Benchmark</a> v1.10.0, 10 repetitions'
             },
             yAxis: {
                 title: { text: 'Time (ms)' },
@@ -473,103 +478,207 @@ $(function () {
                 minPadding: 0,
                 maxPadding: 0
             },
+            tooltip: {
+                headerFormat: '<b>{series.name}</b><br>',
+                pointFormat: 'Iteration #{point.x}: <b>{point.y} ms</b>'
+            },
             legend: {
                 layout: 'vertical',
                 align: 'right',
                 verticalAlign: 'top',
                 x: 0,
-                y: 100,
+                y: 60,
                 backgroundColor: '#FFFFFF',
                 borderWidth: 1
             },
-            plotOptions: {
-                scatter: {
-                    marker: {
-                        radius: 5,
-                        states: {
-                            hover: {
-                                enabled: true,
-                                lineColor: 'rgb(100,100,100)'
-                            }
-                        }
-                    },
-                    states: {
-                        hover: {
-                            marker: {
-                                enabled: false
-                            }
-                        }
-                    },
-                    tooltip: {
-                        headerFormat: '<b>{series.name}</b><br>',
-                        pointFormat: 'Run #{point.x}: <b>{point.y} ms</b>'
-                    }
-                }
-            },
-            series: [{
-                        name: 'luabind_raw',
-                        data: [[27.266999999999999],[40.615000000000002],[54.402000000000001],[67.918999999999997],[81.552999999999997],[95.668999999999997],[108.86],[122.306],[136.08799999999999],[149.80699999999999],]
-                    },
+            series: [
                     {
-                        name: 'luaintf_cached',
-                        data: [[19.422000000000001],[29.146999999999998],[39.343000000000004],[49.694000000000003],[58.597999999999999],[68.305999999999997],[77.790000000000006],[87.893000000000001],[97.951999999999998],[108.98],]
-                    },
-                    {
-                        name: 'plain_c_unsafe',
-                        data: [[17.824000000000002],[26.457999999999998],[35.509999999999998],[44.057000000000002],[53.142000000000003],[61.540999999999997],[70.549999999999997],[79.605000000000004],[88.004999999999995],[96.956000000000003],]
-                    },
-                    {
-                        name: 'luaintf',
-                        data: [[63.290999999999997],[94.067999999999998],[126.069],[157.21799999999999],[189.37799999999999],[221.88999999999999],[255.667],[284.03399999999999],[321.60500000000002],[350.63400000000001],]
-                    },
-                    {
-                        name: 'luabind_cache',
-                        data: [[23.163],[34.628999999999998],[46.046999999999997],[57.584000000000003],[69.430000000000007],[81.317999999999998],[93.358999999999995],[103.812],[115.18000000000001],[126.872],]
-                    },
-                    {
-                        name: 'luawrapper_cached',
-                        data: [[35.970999999999997],[52.491],[70.173000000000002],[87.483999999999995],[104.92700000000001],[122.98999999999999],[140.30500000000001],[158.77199999999999],[175.273],[193.11000000000001],]
-                    },
-                    {
-                        name: 'luabind_misused',
-                        data: [[86.263000000000005],[130.751],[173.22499999999999],[216.12799999999999],[259.46499999999997],[302.21600000000001],[345.476],[389.31900000000002],[432.43400000000003],[475.68700000000001],]
+                        name: 'selene',
+                        data: [[17.371],[34.576],[51.093],[68.309],[85.803],[103.325],[120.504],[138.056],[155.299],[172.144]]
                     },
                     {
                         name: 'luawrapper',
-                        data: [[88.355000000000004],[130.90100000000001],[174.911],[218.57599999999999],[261.72000000000003],[305.65699999999998],[350.18200000000002],[392.899],[436.47199999999998],[482.15600000000001],]
+                        data: [[9.624],[19.546],[29.202],[38.883],[48.598],[58.579],[68.112],[78.004],[88.803],[98.742]]
                     },
                     {
-                        name: 'plain_c',
-                        data: [[16.219999999999999],[24.123000000000001],[32.140000000000001],[40.284999999999997],[48.298000000000002],[56.633000000000003],[64.197999999999993],[72.501999999999995],[80.578000000000003],[88.613],]
+                        name: 'luabridge2',
+                        data: [[6.251],[12.883],[19.344],[25.719],[32.04],[38.32],[44.545],[50.889],[57.183],[63.55]]
                     },
                     {
-                        name: 'selene',
-                        data: [[144.04599999999999],[214.953],[286.65899999999999],[358.976],[429.91300000000001],[502.13900000000001],[574.10599999999999],[645.51999999999998],[716.85500000000002],[788.21400000000006],]
+                        name: 'luabridge3',
+                        data: [[5.611],[11.339],[16.922],[22.742],[28.24],[33.769],[39.181],[44.762],[50.509],[55.976]]
+                    },
+                    {
+                        name: 'lua-intf',
+                        data: [[4.587],[9.113],[13.846],[18.448],[22.999],[27.743],[32.225],[36.838],[41.355],[45.99]]
+                    },
+                    {
+                        name: 'sol2',
+                        data: [[4.187],[8.387],[12.661],[16.728],[20.874],[24.997],[29.242],[33.688],[37.861],[42.212]]
+                    },
+                    {
+                        name: 'luabridge2_cached',
+                        data: [[4.12],[8.515],[12.75],[16.952],[21.16],[25.339],[29.449],[33.688],[37.974],[41.979]]
+                    },
+                    {
+                        name: 'kaguya',
+                        data: [[3.093],[6.233],[9.491],[12.581],[15.609],[18.835],[21.966],[25.059],[28.191],[31.35]]
+                    },
+                    {
+                        name: 'luabridge3_cached',
+                        data: [[3.322],[6.541],[9.812],[12.869],[15.933],[18.898],[21.963],[25.027],[28.02],[31.216]]
+                    },
+                    {
+                        name: 'luawrapper_cached',
+                        data: [[2.764],[5.542],[8.335],[11.079],[13.877],[16.657],[19.657],[22.683],[25.666],[28.433]]
+                    },
+                    {
+                        name: 'luabind-deboostified',
+                        data: [[2.808],[5.643],[8.542],[11.363],[14.17],[16.958],[19.729],[22.498],[25.387],[28.161]]
                     },
                     {
                         name: 'selene_cached',
-                        data: [[83.853999999999999],[126.325],[166.07300000000001],[209.59299999999999],[250.97900000000001],[294.22800000000001],[333.51400000000001],[374.13299999999998],[416.41000000000003],[460.87400000000002],]
+                        data: [[2.5],[5.001],[7.583],[10.145],[12.698],[15.438],[18.005],[20.552],[23.122],[25.685]]
                     },
                     {
-                        name: 'sol_1.1.0',
-                        data: [[102.81],[154.792],[205.249],[259.49799999999999],[306.78300000000002],[358.36599999999999],[408.971],[459.31400000000002],[511.49900000000002],[561.11500000000001],]
+                        name: 'luabind-deboostified_cached',
+                        data: [[2.564],[5.08],[7.553],[10.046],[12.541],[15.009],[17.466],[19.933],[22.418],[24.841]]
                     },
                     {
-                        name: 'sol_1.1.0_cached',
-                        data: [[11.912000000000001],[17.934000000000001],[24],[29.829000000000001],[35.969000000000001],[41.807000000000002],[47.697000000000003],[53.985999999999997],[59.616],[65.545000000000002],]
+                        name: 'kaguya_cached',
+                        data: [[2.18],[4.425],[6.691],[8.932],[11.237],[13.522],[15.786],[18.088],[20.367],[22.841]]
                     },
                     {
-                        name: 'sol_devel',
-                        data: [[105.075],[157.00800000000001],[209.13],[260.74000000000001],[320.197],[376.06400000000002],[439.05500000000001],[473.88499999999999],[529.08299999999997],[588.32100000000003],]
+                        name: 'sol2_protected_cached',
+                        data: [[2.19],[4.429],[6.652],[8.876],[11.065],[13.327],[15.554],[17.81],[20.08],[22.235]]
                     },
                     {
-                        name: 'sol_devel_cached',
-                        data: [[13.004],[19.315000000000001],[25.777999999999999],[31.896000000000001],[38.506],[45.098999999999997],[51.307000000000002],[57.040999999999997],[63.057000000000002],[69.216999999999999],]
+                        name: 'lua-intf_cached',
+                        data: [[2.077],[4.197],[6.265],[8.481],[10.556],[12.642],[14.76],[16.926],[19.095],[21.232]]
                     },
-                    
+                    {
+                        name: 'plain_c_pcall_cached',
+                        data: [[1.83],[3.733],[5.585],[7.422],[9.332],[11.194],[13.079],[14.942],[16.832],[18.758]]
+                    },
+                    {
+                        name: 'sol2_cached',
+                        data: [[1.588],[3.166],[4.764],[6.371],[7.891],[9.501],[11.055],[12.61],[14.192],[15.783]]
+                    },
+                    {
+                        name: 'plain_c_unchecked',
+                        data: [[1.502],[3.002],[4.528],[6.057],[7.55],[9.059],[10.601],[12.133],[13.686],[15.268]]
+                    },
+                    {
+                        name: 'plain_c',
+                        data: [[1.505],[3.038],[4.545],[6.048],[7.565],[9.081],[10.625],[12.13],[13.644],[15.2]]
+                    },
+                    {
+                        name: 'plain_c_cached',
+                        data: [[1.328],[2.661],[4.053],[5.44],[6.781],[8.11],[9.448],[10.79],[12.115],[13.5]]
+                    }
             ],
             exporting : {
-            	filename : 'cfunction_from_lua'
+            	filename : 'cfunction_from_lua_lua-5.4.9'
+            }
+        });
+        $('#all-together-551').highcharts({
+            chart: {
+                type: 'line',
+                zoomType: 'y'
+            },
+            title: {
+                text: 'cfunction_from_lua x 100000 x iteration, Lua 5.5.1'
+            },
+            subtitle: {
+                 text: 'generated with <a href = "https://github.com/google/benchmark">Google Benchmark</a> v1.10.0, 10 repetitions'
+            },
+            yAxis: {
+                title: { text: 'Time (ms)' },
+                startOnTick: false,
+                endOnTick: true,
+                showLastLabel: true,
+            },
+            xAxis: {
+                title: { text: null },
+                startOnTick: true,
+                endOnTick: true,
+                showLastLabel: true,
+                minPadding: 0,
+                maxPadding: 0
+            },
+            tooltip: {
+                headerFormat: '<b>{series.name}</b><br>',
+                pointFormat: 'Iteration #{point.x}: <b>{point.y} ms</b>'
+            },
+            legend: {
+                layout: 'vertical',
+                align: 'right',
+                verticalAlign: 'top',
+                x: 0,
+                y: 60,
+                backgroundColor: '#FFFFFF',
+                borderWidth: 1
+            },
+            series: [
+                    {
+                        name: 'selene',
+                        data: [[17.325],[34.9],[52.456],[69.43],[86.822],[105.063],[123.159],[140.57],[158.346],[176.049]]
+                    },
+                    {
+                        name: 'luawrapper',
+                        data: [[10.359],[20.868],[31.497],[41.859],[52.553],[63.172],[73.915],[84.269],[94.61],[105.166]]
+                    },
+                    {
+                        name: 'luabridge2',
+                        data: [[6.466],[13.055],[19.632],[26.232],[32.737],[39.108],[45.671],[52.067],[58.671],[65.244]]
+                    },
+                    {
+                        name: 'luabridge3',
+                        data: [[6.026],[11.953],[17.918],[24.129],[30.186],[36.279],[42.695],[49.025],[55.15],[61.439]]
+                    },
+                    {
+                        name: 'luabridge2_cached',
+                        data: [[4.463],[8.846],[13.182],[17.479],[21.85],[26.192],[30.464],[34.994],[39.321],[43.653]]
+                    },
+                    {
+                        name: 'luabridge3_cached',
+                        data: [[2.99],[6.127],[9.306],[12.428],[15.562],[18.725],[21.869],[24.983],[28.131],[31.374]]
+                    },
+                    {
+                        name: 'luawrapper_cached',
+                        data: [[2.704],[5.388],[8.217],[10.924],[13.599],[16.273],[19.12],[21.871],[24.545],[27.376]]
+                    },
+                    {
+                        name: 'luabind-deboostified',
+                        data: [[2.423],[4.908],[7.368],[9.818],[12.319],[14.856],[17.356],[19.893],[22.373],[24.818]]
+                    },
+                    {
+                        name: 'selene_cached',
+                        data: [[2.394],[4.774],[7.161],[9.573],[11.979],[14.378],[16.783],[19.184],[21.599],[23.988]]
+                    },
+                    {
+                        name: 'luabind-deboostified_cached',
+                        data: [[2.333],[4.629],[6.921],[9.234],[11.529],[13.844],[16.117],[18.436],[20.73],[23.026]]
+                    },
+                    {
+                        name: 'plain_c_pcall_cached',
+                        data: [[1.794],[3.628],[5.466],[7.276],[9.058],[10.856],[12.669],[14.467],[16.294],[18.097]]
+                    },
+                    {
+                        name: 'plain_c_unchecked',
+                        data: [[1.73],[3.567],[5.417],[7.241],[9.009],[10.751],[12.571],[14.463],[16.345],[18.09]]
+                    },
+                    {
+                        name: 'plain_c',
+                        data: [[1.795],[3.525],[5.279],[7.073],[8.787],[10.597],[12.298],[14.04],[15.74],[17.446]]
+                    },
+                    {
+                        name: 'plain_c_cached',
+                        data: [[1.271],[2.507],[3.773],[5.014],[6.275],[7.558],[8.807],[10.081],[11.37],[12.627]]
+                    }
+            ],
+            exporting : {
+            	filename : 'cfunction_from_lua_lua-5.5.1'
             }
         });
     });
@@ -579,7 +688,7 @@ $(function () {
   <body>
     <section class="page-header">
       <h1 class="project-name">Cpp2lua-buindings-battle</h1>
-      <h2 class="project-tagline">Luabind, Selene, lua-intf, sol, luawrapper, plain_c</h2>
+      <h2 class="project-tagline">sol2, LuaBridge3, LuaBridge, kaguya, lua-intf, Selene, luabind-deboostified, luawrapper, plain_c</h2>
       <a href="https://github.com/bagobor/cpp2lua-buindings-battle" class="btn">View on GitHub</a>
       <a href="https://github.com/bagobor/cpp2lua-buindings-battle/zipball/master" class="btn">Download .zip</a>
       <a href="https://github.com/bagobor/cpp2lua-buindings-battle/tarball/master" class="btn">Download .tar.gz</a>
@@ -593,7 +702,81 @@ $(function () {
 <a id="resultsdraft" class="anchor" href="#resultsdraft" aria-hidden="true"><span class="octicon octicon-link"></span></a><a href="results/cfunction_from_lua.html"><strong>Results:</strong></a>
 </h2>
 
+<p>Each library registers a C++ function <code>int simple_math(int)</code> with Lua, and C++ then calls it
+back <em>through Lua</em> with the library's own call API. <strong>cached</strong>: the function handle is looked up
+once and kept; <strong>lookup</strong> (no suffix): the global is fetched on every call (the "misused" style).
+Each line is the time for 100,000 calls &times; iteration, so a flatter line is a cheaper call.</p>
+
+<p>Updated November 2026: latest releases of every library, Lua 5.4.9 and 5.5.1, Apple M5 (MacBook Air),
+macOS 27, Apple clang 21, <code>-O3</code>, Google Benchmark v1.10.0, 10 repetitions.
+The <a href="results/2015/cfunction_from_lua.html">2015 results</a> (Lua 5.3, Visual Studio 2015, nonius) are kept.</p>
+
 <div id="all-together"></div>
+
+<h3>
+<a id="lua-549" class="anchor" href="#lua-549" aria-hidden="true"><span class="octicon octicon-link"></span></a>Lua 5.4.9 (all libraries)
+</h3>
+
+<p>Median CPU time per call &plusmn; standard deviation. Lower is better.</p>
+
+<table>
+<thead><tr><th>binding</th><th align="right">cached ns/call</th><th align="right">lookup ns/call</th><th align="right">cached vs plain C</th></tr></thead>
+<tbody>
+<tr><td>plain_c</td><td align="right">13.4 ± 0.3</td><td align="right">15.1 ± 0.2</td><td align="right">1.00x</td></tr>
+<tr><td>plain_c_unchecked</td><td align="right">–</td><td align="right">15.3 ± 0.3</td><td align="right">–</td></tr>
+<tr><td>sol2</td><td align="right">15.9 ± 0.3</td><td align="right">41.9 ± 1.1</td><td align="right">1.18x</td></tr>
+<tr><td>plain_c_pcall</td><td align="right">18.7 ± 0.3</td><td align="right">–</td><td align="right">1.40x</td></tr>
+<tr><td>lua-intf</td><td align="right">21.2 ± 0.5</td><td align="right">45.9 ± 0.9</td><td align="right">1.58x</td></tr>
+<tr><td>sol2_protected</td><td align="right">22.3 ± 0.4</td><td align="right">–</td><td align="right">1.66x</td></tr>
+<tr><td>kaguya</td><td align="right">22.7 ± 0.8</td><td align="right">31.3 ± 0.7</td><td align="right">1.70x</td></tr>
+<tr><td>luabind-deboostified</td><td align="right">24.8 ± 0.4</td><td align="right">28.1 ± 0.5</td><td align="right">1.85x</td></tr>
+<tr><td>selene</td><td align="right">25.6 ± 0.7</td><td align="right">172.3 ± 3.2</td><td align="right">1.91x</td></tr>
+<tr><td>luawrapper</td><td align="right">27.9 ± 1.1</td><td align="right">98.0 ± 3.6</td><td align="right">2.08x</td></tr>
+<tr><td>luabridge3</td><td align="right">30.6 ± 1.2</td><td align="right">55.8 ± 1.3</td><td align="right">2.29x</td></tr>
+<tr><td>luabridge2</td><td align="right">42.0 ± 1.1</td><td align="right">63.3 ± 1.2</td><td align="right">3.14x</td></tr>
+</tbody>
+</table>
+
+<div id="all-together-551"></div>
+
+<h3>
+<a id="lua-551" class="anchor" href="#lua-551" aria-hidden="true"><span class="octicon octicon-link"></span></a>Lua 5.5.1 (libraries that build against it unchanged)
+</h3>
+
+<p>sol2 3.5.0, kaguya and lua-intf do not compile against Lua 5.5 yet.</p>
+
+<table>
+<thead><tr><th>binding</th><th align="right">cached ns/call</th><th align="right">lookup ns/call</th><th align="right">cached vs plain C</th></tr></thead>
+<tbody>
+<tr><td>plain_c</td><td align="right">12.6 ± 0.2</td><td align="right">17.4 ± 0.4</td><td align="right">1.00x</td></tr>
+<tr><td>plain_c_pcall</td><td align="right">18.1 ± 0.2</td><td align="right">–</td><td align="right">1.43x</td></tr>
+<tr><td>plain_c_unchecked</td><td align="right">–</td><td align="right">18.2 ± 0.6</td><td align="right">–</td></tr>
+<tr><td>luabind-deboostified</td><td align="right">23.0 ± 0.2</td><td align="right">24.8 ± 0.4</td><td align="right">1.82x</td></tr>
+<tr><td>selene</td><td align="right">24.0 ± 0.1</td><td align="right">175.7 ± 3.7</td><td align="right">1.90x</td></tr>
+<tr><td>luawrapper</td><td align="right">27.1 ± 0.7</td><td align="right">105.3 ± 1.5</td><td align="right">2.14x</td></tr>
+<tr><td>luabridge3</td><td align="right">31.4 ± 0.6</td><td align="right">61.1 ± 1.6</td><td align="right">2.49x</td></tr>
+<tr><td>luabridge2</td><td align="right">43.4 ± 0.8</td><td align="right">65.7 ± 0.9</td><td align="right">3.43x</td></tr>
+</tbody>
+</table>
+
+<h3>
+<a id="reading" class="anchor" href="#reading" aria-hidden="true"><span class="octicon octicon-link"></span></a>Reading the numbers
+</h3>
+
+<ul>
+<li><strong>Protected vs unprotected calls.</strong> Every library except sol2 calls through <code>lua_pcall</code>.
+sol2's default <code>sol::function</code> is <code>unsafe_function</code> (<code>lua_call</code>), so compare it with
+<code>plain_c</code>, and everything else, including <code>sol2_protected</code>, with <code>plain_c_pcall</code>.</li>
+<li><strong>Lookup cost</strong> is mostly the library creating and releasing a reference to the function on each call,
+not the Lua global lookup itself: <code>plain_c</code> lookup costs only 2&ndash;5 ns more than cached.</li>
+<li>The 2015 conclusion still holds: with a cached handle the overhead over hand-written C API code is small
+(1.2&ndash;3.5x a ~13 ns raw call); how a library is used matters more than which one you pick.</li>
+</ul>
+
+<p>Library versions, method and how to run it yourself:
+<a href="https://github.com/bagobor/cpp2lua-buindings-battle#readme">README</a>.
+Raw Google Benchmark output:
+<a href="https://github.com/bagobor/cpp2lua-buindings-battle/tree/master/results">results/</a>.</p>
 
 
       <footer class="site-footer">
@@ -604,6 +787,6 @@ $(function () {
 
     </section>
 
-  
+
   </body>
 </html>
