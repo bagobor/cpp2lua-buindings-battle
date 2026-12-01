@@ -2,6 +2,12 @@
 
 #include <luabind/luabind.hpp>
 
+// The same source benchmarks upstream luabind-deboostified and bagobor's fork
+// (in both of the fork's error modes); CMake sets the name per executable.
+#ifndef LUABIND_BENCH_NAME
+#define LUABIND_BENCH_NAME "luabind-deboostified"
+#endif
+
 namespace luabind_deboostified_benchmark {
 
 	struct benchmark : benchmark_core::base_benchmark {
@@ -15,10 +21,10 @@ namespace luabind_deboostified_benchmark {
 			];
 			cached_fn = luabind::globals(L)["simple_math"];
 
-			reg("luabind-deboostified", "lookup", [L] {
+			reg(LUABIND_BENCH_NAME, "lookup", [L] {
 				return luabind::call_function<int>(L, "simple_math", benchmark_core::ARG);
 			});
-			reg("luabind-deboostified", "cached", [this] {
+			reg(LUABIND_BENCH_NAME, "cached", [this] {
 				return luabind::call_function<int>(cached_fn, benchmark_core::ARG);
 			});
 		}

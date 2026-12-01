@@ -61,6 +61,9 @@ fetch_sources(luaintf     https://github.com/SteveKChiu/lua-intf.git            
 fetch_sources(selene      https://github.com/jeremyong/Selene.git                    5cde61c6c021)
 fetch_sources(luabind     https://github.com/Wohlhabend-Networks/luabind-deboostified.git bd79e393a95e
   luabind-deboostified-lua54-resume.patch)
+# bagobor's fork: C++17, Lua 5.1-5.5 + LuaJIT. Reports errors through callbacks
+# by default (LUABIND_NO_EXCEPTIONS); LUABIND_USE_EXCEPTIONS switches back.
+fetch_sources(luabind_bagobor https://github.com/bagobor/luabind-deboostified.git 48ace9491856)
 fetch_sources(luawrapper  https://github.com/tomaka/luawrapper.git                   73a345f5079e
   luawrapper-msvc-nested-exception.patch)
 
@@ -126,6 +129,16 @@ file(GLOB LUABIND_SOURCES ${luabind_SOURCE_DIR}/src/*.cpp)
 add_binding(luabind luabind_deboostified.cpp
   INCLUDES ${luabind_SOURCE_DIR}
   SOURCES ${LUABIND_SOURCES})
+file(GLOB LUABIND_BAGOBOR_SOURCES ${luabind_bagobor_SOURCE_DIR}/src/*.cpp)
+list(FILTER LUABIND_BAGOBOR_SOURCES EXCLUDE REGEX ".*/headertest\\.cpp$")
+add_binding(luabind_bagobor luabind_deboostified.cpp
+  INCLUDES ${luabind_bagobor_SOURCE_DIR}
+  DEFINES LUABIND_BENCH_NAME="luabind-bagobor"
+  SOURCES ${LUABIND_BAGOBOR_SOURCES})
+add_binding(luabind_bagobor_exc luabind_deboostified.cpp
+  INCLUDES ${luabind_bagobor_SOURCE_DIR}
+  DEFINES LUABIND_BENCH_NAME="luabind-bagobor-exc" LUABIND_USE_EXCEPTIONS
+  SOURCES ${LUABIND_BAGOBOR_SOURCES})
 if(BOOST_HEADERS)
   add_binding(luawrapper luawrapper.cpp
     INCLUDES ${luawrapper_SOURCE_DIR}/include ${BOOST_HEADERS})
