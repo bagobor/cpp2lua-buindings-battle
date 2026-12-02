@@ -10,18 +10,20 @@ Host: Apple M5, 10 CPUs, Darwin 27.0.0, release Google Benchmark, 10 repetitions
 
 | binding | cached ns/call | lookup ns/call | cached vs plain C |
 |---|---:|---:|---:|
-| plain_c | 13.4 ± 0.3 | 15.1 ± 0.2 | 1.00x |
-| plain_c_unchecked | – | 15.3 ± 0.3 | – |
-| sol2 | 15.9 ± 0.3 | 41.9 ± 1.1 | 1.18x |
-| plain_c_pcall | 18.7 ± 0.3 | – | 1.40x |
-| lua-intf | 21.2 ± 0.5 | 45.9 ± 0.9 | 1.58x |
-| sol2_protected | 22.3 ± 0.4 | – | 1.66x |
-| kaguya | 22.7 ± 0.8 | 31.3 ± 0.7 | 1.70x |
-| luabind-deboostified | 24.8 ± 0.4 | 28.1 ± 0.5 | 1.85x |
-| selene | 25.6 ± 0.7 | 172.3 ± 3.2 | 1.91x |
-| luawrapper | 27.9 ± 1.1 | 98.0 ± 3.6 | 2.08x |
-| luabridge3 | 30.6 ± 1.2 | 55.8 ± 1.3 | 2.29x |
-| luabridge2 | 42.0 ± 1.1 | 63.3 ± 1.2 | 3.14x |
+| plain_c | 11.5 ± 0.0 | 13.0 ± 0.2 | 1.00x |
+| plain_c_unchecked | – | 13.0 ± 0.2 | – |
+| sol2 | 14.1 ± 0.7 | 36.2 ± 1.2 | 1.22x |
+| plain_c_pcall | 16.2 ± 0.1 | – | 1.41x |
+| lua-intf | 18.2 ± 0.2 | 38.9 ± 0.5 | 1.58x |
+| kaguya | 19.6 ± 0.1 | 26.6 ± 0.2 | 1.70x |
+| sol2_protected | 19.7 ± 0.3 | – | 1.71x |
+| luabind-deboostified | 20.9 ± 0.1 | 24.4 ± 0.2 | 1.81x |
+| luabind-bagobor | 21.0 ± 0.2 | 24.9 ± 0.2 | 1.82x |
+| luabind-bagobor-exc | 21.2 ± 0.2 | 25.1 ± 0.2 | 1.83x |
+| selene | 22.5 ± 0.3 | 151.0 ± 2.2 | 1.95x |
+| luawrapper | 24.0 ± 0.0 | 83.4 ± 3.9 | 2.08x |
+| luabridge3 | 26.4 ± 0.8 | 48.8 ± 0.4 | 2.29x |
+| luabridge2 | 35.3 ± 1.6 | 54.4 ± 3.1 | 3.06x |
 
 ![Lua 5.5.1](lua-5.5.1.svg)
 
@@ -29,11 +31,13 @@ Host: Apple M5, 10 CPUs, Darwin 27.0.0, release Google Benchmark, 10 repetitions
 
 | binding | cached ns/call | lookup ns/call | cached vs plain C |
 |---|---:|---:|---:|
-| plain_c | 12.6 ± 0.2 | 17.4 ± 0.4 | 1.00x |
-| plain_c_pcall | 18.1 ± 0.2 | – | 1.43x |
-| plain_c_unchecked | – | 18.2 ± 0.6 | – |
-| luabind-deboostified | 23.0 ± 0.2 | 24.8 ± 0.4 | 1.82x |
-| selene | 24.0 ± 0.1 | 175.7 ± 3.7 | 1.90x |
-| luawrapper | 27.1 ± 0.7 | 105.3 ± 1.5 | 2.14x |
-| luabridge3 | 31.4 ± 0.6 | 61.1 ± 1.6 | 2.49x |
-| luabridge2 | 43.4 ± 0.8 | 65.7 ± 0.9 | 3.43x |
+| plain_c | 10.9 ± 0.3 | 15.2 ± 0.1 | 1.00x |
+| plain_c_unchecked | – | 15.6 ± 0.3 | – |
+| plain_c_pcall | 15.7 ± 0.8 | – | 1.45x |
+| luabind-deboostified | 19.9 ± 1.3 | 22.8 ± 2.5 | 1.84x |
+| luabind-bagobor | 20.0 ± 0.3 | 22.4 ± 0.9 | 1.85x |
+| luabind-bagobor-exc | 20.6 ± 0.1 | 22.2 ± 0.7 | 1.90x |
+| selene | 21.0 ± 0.6 | 155.3 ± 10.5 | 1.93x |
+| luawrapper | 23.5 ± 1.6 | 84.6 ± 1.6 | 2.16x |
+| luabridge3 | 27.6 ± 0.5 | 56.5 ± 1.5 | 2.54x |
+| luabridge2 | 37.3 ± 1.1 | 56.9 ± 3.2 | 3.44x |

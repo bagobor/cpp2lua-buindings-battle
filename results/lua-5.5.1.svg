@@ -1,47 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 424" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
-<rect width="820" height="424" fill="#fff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 504" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">
+<rect width="820" height="504" fill="#fff"/>
 <text x="190" y="22" font-size="15" font-weight="600">C++ → Lua → C++ call, Lua 5.5.1 — median ns per call (lower is better)</text>
 <text x="190" y="40" fill="#555">Apple M5, 10 CPUs, Darwin 27.0.0, release Google Benchmark, 10 repetitions</text>
 <rect x="190" y="48" width="10" height="10" fill="#2f6fdf"/><text x="204" y="57">cached</text>
 <rect x="270" y="48" width="10" height="10" fill="#e3873b"/><text x="284" y="57">lookup</text>
-<line x1="190.0" y1="60" x2="190.0" y2="394" stroke="#eee"/><text x="190.0" y="408" text-anchor="middle" fill="#777">0</text>
-<line x1="221.3" y1="60" x2="221.3" y2="394" stroke="#eee"/><text x="221.3" y="408" text-anchor="middle" fill="#777">10</text>
-<line x1="252.6" y1="60" x2="252.6" y2="394" stroke="#eee"/><text x="252.6" y="408" text-anchor="middle" fill="#777">20</text>
-<line x1="283.9" y1="60" x2="283.9" y2="394" stroke="#eee"/><text x="283.9" y="408" text-anchor="middle" fill="#777">30</text>
-<line x1="315.2" y1="60" x2="315.2" y2="394" stroke="#eee"/><text x="315.2" y="408" text-anchor="middle" fill="#777">40</text>
-<line x1="346.6" y1="60" x2="346.6" y2="394" stroke="#eee"/><text x="346.6" y="408" text-anchor="middle" fill="#777">50</text>
-<line x1="377.9" y1="60" x2="377.9" y2="394" stroke="#eee"/><text x="377.9" y="408" text-anchor="middle" fill="#777">60</text>
-<line x1="409.2" y1="60" x2="409.2" y2="394" stroke="#eee"/><text x="409.2" y="408" text-anchor="middle" fill="#777">70</text>
-<line x1="440.5" y1="60" x2="440.5" y2="394" stroke="#eee"/><text x="440.5" y="408" text-anchor="middle" fill="#777">80</text>
-<line x1="471.8" y1="60" x2="471.8" y2="394" stroke="#eee"/><text x="471.8" y="408" text-anchor="middle" fill="#777">90</text>
-<line x1="503.1" y1="60" x2="503.1" y2="394" stroke="#eee"/><text x="503.1" y="408" text-anchor="middle" fill="#777">100</text>
-<line x1="534.4" y1="60" x2="534.4" y2="394" stroke="#eee"/><text x="534.4" y="408" text-anchor="middle" fill="#777">110</text>
-<line x1="565.7" y1="60" x2="565.7" y2="394" stroke="#eee"/><text x="565.7" y="408" text-anchor="middle" fill="#777">120</text>
-<line x1="597.0" y1="60" x2="597.0" y2="394" stroke="#eee"/><text x="597.0" y="408" text-anchor="middle" fill="#777">130</text>
-<line x1="628.4" y1="60" x2="628.4" y2="394" stroke="#eee"/><text x="628.4" y="408" text-anchor="middle" fill="#777">140</text>
-<line x1="659.7" y1="60" x2="659.7" y2="394" stroke="#eee"/><text x="659.7" y="408" text-anchor="middle" fill="#777">150</text>
-<line x1="691.0" y1="60" x2="691.0" y2="394" stroke="#eee"/><text x="691.0" y="408" text-anchor="middle" fill="#777">160</text>
-<line x1="722.3" y1="60" x2="722.3" y2="394" stroke="#eee"/><text x="722.3" y="408" text-anchor="middle" fill="#777">170</text>
+<line x1="190.0" y1="60" x2="190.0" y2="474" stroke="#eee"/><text x="190.0" y="488" text-anchor="middle" fill="#777">0</text>
+<line x1="225.4" y1="60" x2="225.4" y2="474" stroke="#eee"/><text x="225.4" y="488" text-anchor="middle" fill="#777">10</text>
+<line x1="260.9" y1="60" x2="260.9" y2="474" stroke="#eee"/><text x="260.9" y="488" text-anchor="middle" fill="#777">20</text>
+<line x1="296.3" y1="60" x2="296.3" y2="474" stroke="#eee"/><text x="296.3" y="488" text-anchor="middle" fill="#777">30</text>
+<line x1="331.7" y1="60" x2="331.7" y2="474" stroke="#eee"/><text x="331.7" y="488" text-anchor="middle" fill="#777">40</text>
+<line x1="367.1" y1="60" x2="367.1" y2="474" stroke="#eee"/><text x="367.1" y="488" text-anchor="middle" fill="#777">50</text>
+<line x1="402.6" y1="60" x2="402.6" y2="474" stroke="#eee"/><text x="402.6" y="488" text-anchor="middle" fill="#777">60</text>
+<line x1="438.0" y1="60" x2="438.0" y2="474" stroke="#eee"/><text x="438.0" y="488" text-anchor="middle" fill="#777">70</text>
+<line x1="473.4" y1="60" x2="473.4" y2="474" stroke="#eee"/><text x="473.4" y="488" text-anchor="middle" fill="#777">80</text>
+<line x1="508.8" y1="60" x2="508.8" y2="474" stroke="#eee"/><text x="508.8" y="488" text-anchor="middle" fill="#777">90</text>
+<line x1="544.3" y1="60" x2="544.3" y2="474" stroke="#eee"/><text x="544.3" y="488" text-anchor="middle" fill="#777">100</text>
+<line x1="579.7" y1="60" x2="579.7" y2="474" stroke="#eee"/><text x="579.7" y="488" text-anchor="middle" fill="#777">110</text>
+<line x1="615.1" y1="60" x2="615.1" y2="474" stroke="#eee"/><text x="615.1" y="488" text-anchor="middle" fill="#777">120</text>
+<line x1="650.5" y1="60" x2="650.5" y2="474" stroke="#eee"/><text x="650.5" y="488" text-anchor="middle" fill="#777">130</text>
+<line x1="686.0" y1="60" x2="686.0" y2="474" stroke="#eee"/><text x="686.0" y="488" text-anchor="middle" fill="#777">140</text>
+<line x1="721.4" y1="60" x2="721.4" y2="474" stroke="#eee"/><text x="721.4" y="488" text-anchor="middle" fill="#777">150</text>
 <text x="182" y="82" text-anchor="end">plain_c</text>
-<rect x="190" y="64" width="39.6" height="12" fill="#2f6fdf"/><text x="233.6" y="74" fill="#333">12.6</text>
-<rect x="190" y="78" width="54.3" height="12" fill="#e3873b"/><text x="248.3" y="88" fill="#333">17.4</text>
-<text x="182" y="122" text-anchor="end">plain_c_pcall</text>
-<rect x="190" y="104" width="56.6" height="12" fill="#2f6fdf"/><text x="250.6" y="114" fill="#333">18.1</text>
-<text x="182" y="162" text-anchor="end">plain_c_unchecked</text>
-<rect x="190" y="158" width="57.0" height="12" fill="#e3873b"/><text x="251.0" y="168" fill="#333">18.2</text>
+<rect x="190" y="64" width="38.5" height="12" fill="#2f6fdf"/><text x="232.5" y="74" fill="#333">10.9</text>
+<rect x="190" y="78" width="53.7" height="12" fill="#e3873b"/><text x="247.7" y="88" fill="#333">15.2</text>
+<text x="182" y="122" text-anchor="end">plain_c_unchecked</text>
+<rect x="190" y="118" width="55.4" height="12" fill="#e3873b"/><text x="249.4" y="128" fill="#333">15.6</text>
+<text x="182" y="162" text-anchor="end">plain_c_pcall</text>
+<rect x="190" y="144" width="55.7" height="12" fill="#2f6fdf"/><text x="249.7" y="154" fill="#333">15.7</text>
 <text x="182" y="202" text-anchor="end">luabind-deboostified</text>
-<rect x="190" y="184" width="71.9" height="12" fill="#2f6fdf"/><text x="265.9" y="194" fill="#333">23.0</text>
-<rect x="190" y="198" width="77.7" height="12" fill="#e3873b"/><text x="271.7" y="208" fill="#333">24.8</text>
-<text x="182" y="242" text-anchor="end">selene</text>
-<rect x="190" y="224" width="75.1" height="12" fill="#2f6fdf"/><text x="269.1" y="234" fill="#333">24.0</text>
-<rect x="190" y="238" width="550.0" height="12" fill="#e3873b"/><text x="744.0" y="248" fill="#333">175.7</text>
-<text x="182" y="282" text-anchor="end">luawrapper</text>
-<rect x="190" y="264" width="84.7" height="12" fill="#2f6fdf"/><text x="278.7" y="274" fill="#333">27.1</text>
-<rect x="190" y="278" width="329.8" height="12" fill="#e3873b"/><text x="523.8" y="288" fill="#333">105.3</text>
-<text x="182" y="322" text-anchor="end">luabridge3</text>
-<rect x="190" y="304" width="98.3" height="12" fill="#2f6fdf"/><text x="292.3" y="314" fill="#333">31.4</text>
-<rect x="190" y="318" width="191.3" height="12" fill="#e3873b"/><text x="385.3" y="328" fill="#333">61.1</text>
-<text x="182" y="362" text-anchor="end">luabridge2</text>
-<rect x="190" y="344" width="135.8" height="12" fill="#2f6fdf"/><text x="329.8" y="354" fill="#333">43.4</text>
-<rect x="190" y="358" width="205.6" height="12" fill="#e3873b"/><text x="399.6" y="368" fill="#333">65.7</text>
+<rect x="190" y="184" width="70.6" height="12" fill="#2f6fdf"/><text x="264.6" y="194" fill="#333">19.9</text>
+<rect x="190" y="198" width="80.6" height="12" fill="#e3873b"/><text x="274.6" y="208" fill="#333">22.8</text>
+<text x="182" y="242" text-anchor="end">luabind-bagobor</text>
+<rect x="190" y="224" width="71.0" height="12" fill="#2f6fdf"/><text x="265.0" y="234" fill="#333">20.0</text>
+<rect x="190" y="238" width="79.5" height="12" fill="#e3873b"/><text x="273.5" y="248" fill="#333">22.4</text>
+<text x="182" y="282" text-anchor="end">luabind-bagobor-exc</text>
+<rect x="190" y="264" width="73.0" height="12" fill="#2f6fdf"/><text x="267.0" y="274" fill="#333">20.6</text>
+<rect x="190" y="278" width="78.8" height="12" fill="#e3873b"/><text x="272.8" y="288" fill="#333">22.2</text>
+<text x="182" y="322" text-anchor="end">selene</text>
+<rect x="190" y="304" width="74.4" height="12" fill="#2f6fdf"/><text x="268.4" y="314" fill="#333">21.0</text>
+<rect x="190" y="318" width="550.0" height="12" fill="#e3873b"/><text x="744.0" y="328" fill="#333">155.3</text>
+<text x="182" y="362" text-anchor="end">luawrapper</text>
+<rect x="190" y="344" width="83.1" height="12" fill="#2f6fdf"/><text x="277.1" y="354" fill="#333">23.5</text>
+<rect x="190" y="358" width="299.6" height="12" fill="#e3873b"/><text x="493.6" y="368" fill="#333">84.6</text>
+<text x="182" y="402" text-anchor="end">luabridge3</text>
+<rect x="190" y="384" width="97.8" height="12" fill="#2f6fdf"/><text x="291.8" y="394" fill="#333">27.6</text>
+<rect x="190" y="398" width="200.3" height="12" fill="#e3873b"/><text x="394.3" y="408" fill="#333">56.5</text>
+<text x="182" y="442" text-anchor="end">luabridge2</text>
+<rect x="190" y="424" width="132.3" height="12" fill="#2f6fdf"/><text x="326.3" y="434" fill="#333">37.3</text>
+<rect x="190" y="438" width="201.7" height="12" fill="#e3873b"/><text x="395.7" y="448" fill="#333">56.9</text>
 </svg>
